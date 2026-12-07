@@ -1,0 +1,39 @@
+[
+    {
+        "number": "FA-2026-0001",
+        "customer": "Boulangerie Martin",
+        "issued_on": "2026-01-31",
+        "terms": "end_of_next_month",
+        "lines": [
+            {"description": "Farine bio T65, sac de 25 kg", "quantity": 3, "unit_price_cents": 1999, "vat_rate_basis_points": 550},
+            {"description": "Livraison", "quantity": 1, "unit_price_cents": 1500, "vat_rate_basis_points": 2000}
+        ]
+    },
+    {
+        "number": "FA-2026-0002",
+        "customer": "Garage Dupuis",
+        "issued_on": "2026-11-10",
+        "terms": "net30",
+        "lines": [
+            {"description": "Maintenance du logiciel de caisse", "quantity": 1, "unit_price_cents": 45000, "vat_rate_basis_points": 2000}
+        ]
+    },
+    {
+        "number": "FA-2026-0003",
+        "customer": "Cabinet Moreau",
+        "issued_on": "2026-11-08",
+        "terms": "net30",
+        "lines": [
+            {"description": "Formation des utilisateurs, demi-journée", "quantity": 2, "unit_price_cents": 38000, "vat_rate_basis_points": 2000}
+        ]
+    },
+    {
+        "number": "FA-2026-0004",
+        "customer": "Épicerie Lefèvre",
+        "issued_on": "2026-11-30",
+        "terms": "end_of_month",
+        "lines": [
+            {"description": "Thé vert en vrac, 1 kg", "quantity": 7, "unit_price_cents": 1333, "vat_rate_basis_points": 550}
+        ]
+    }
+]

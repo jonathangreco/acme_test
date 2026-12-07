@@ -1,0 +1,4 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #1d2430; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid #d5dbe3; padding: .4rem .6rem; text-align: left; }
+td:nth-child(n+6):nth-child(-n+8) { text-align: right; white-space: nowrap; }

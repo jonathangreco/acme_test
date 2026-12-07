@@ -16,6 +16,6 @@ final class OverdueChecker
             return false;
         }
 
-        return $today->setTime(0, 0) >= $invoice->dueDate()->setTime(0, 0);
+        return $today->setTime(0, 0) > $invoice->dueDate()->setTime(0, 0);
     }
 }

@@ -54,6 +54,10 @@ $test('an invoice is not overdue before its due date', function () use ($invoice
     $same(false, (new OverdueChecker())->isOverdue($invoice('FA-2026-0001', '2026-11-10', PaymentTerms::Net30), new DateTimeImmutable('2026-12-01')));
 });
 
+$test('an invoice is not overdue on its due date', function () use ($invoice, $same): void {
+    $same(false, (new OverdueChecker())->isOverdue($invoice('FA-2026-0001', '2026-11-10', PaymentTerms::Net30), new DateTimeImmutable('2026-12-10')));
+});
+
 $test('an unpaid invoice is overdue after its due date', function () use ($invoice, $same): void {
     $same(true, (new OverdueChecker())->isOverdue($invoice('FA-2026-0001', '2026-11-10', PaymentTerms::Net30), new DateTimeImmutable('2026-12-15')));
 });

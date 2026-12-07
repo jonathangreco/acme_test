@@ -23,7 +23,7 @@ enum PaymentTerms: string
         return match ($this) {
             self::Net30 => $issuedOn->modify('+30 days'),
             self::EndOfMonth => $issuedOn->modify('last day of this month'),
-            self::EndOfNextMonth => $issuedOn->modify('+1 month')->modify('last day of this month'),
+            self::EndOfNextMonth => $issuedOn->modify('last day of +1 month'),
         };
     }
 

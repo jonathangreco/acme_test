@@ -12,7 +12,8 @@ final class VatCalculator
 {
     public function lineVatCents(InvoiceLine $line): int
     {
-        return intdiv($line->netCents() * $line->vatRateBasisPoints, 10000);
+        // Half-up rounding to the nearest cent: (netCents * rate + 5000) / 10000
+        return (int)(($line->netCents() * $line->vatRateBasisPoints + 5000) / 10000);
     }
 
     public function invoiceVatCents(Invoice $invoice): int

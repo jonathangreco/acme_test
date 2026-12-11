@@ -50,6 +50,23 @@ $test('the VAT at 20 % of a round amount', function () use ($invoice, $same): vo
     $same(2000, (new VatCalculator())->invoiceVatCents($invoice('FA-2026-0001', '2026-11-10', PaymentTerms::Net30)));
 });
 
+$test('the VAT at 5.5 % is rounded half-up (FA-2026-0001: 3 × 1999 = 5997 cents × 550 bp = 329.835 → 330 cents)', function () use ($same): void {
+    $invoice = new Invoice(
+        'FA-2026-0001',
+        'Boulangerie Martin',
+        new DateTimeImmutable('2026-01-31'),
+        PaymentTerms::EndOfNextMonth,
+        [
+            new InvoiceLine('Farine bio T65, sac de 25 kg', 3, 1999, 550),
+            new InvoiceLine('Livraison', 1, 1500, 2000),
+        ]
+    );
+    // 5997 * 550 / 10000 = 329.835 → 330 (half-up)
+    // 1500 * 2000 / 10000 = 300 (exact)
+    // Total = 630 cents = 6.30 €
+    $same(630, (new VatCalculator())->invoiceVatCents($invoice));
+});
+
 $test('an invoice is not overdue before its due date', function () use ($invoice, $same): void {
     $same(false, (new OverdueChecker())->isOverdue($invoice('FA-2026-0001', '2026-11-10', PaymentTerms::Net30), new DateTimeImmutable('2026-12-01')));
 });
